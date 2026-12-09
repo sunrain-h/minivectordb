@@ -1,0 +1,5 @@
+.build/
+minivectordb
+demo-data/
+*.log
+__pycache__/

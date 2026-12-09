@@ -1,0 +1,10 @@
+{"id":1,"op":"execute","sql":"CREATE TABLE docs (id BIGINT PRIMARY KEY, category VARCHAR(16), embedding VECTOR(2))"}
+{"id":2,"op":"execute","sql":"BEGIN"}
+{"id":3,"op":"execute","sql":"INSERT INTO docs VALUES (1, 'notes', '[1,0]'), (2, 'other', '[0,0]'), (3, 'notes', '[2,0]')"}
+{"id":4,"op":"execute","sql":"COMMIT"}
+{"id":5,"op":"execute","sql":"CREATE VECTOR INDEX docs_embedding ON docs(embedding)"}
+{"id":6,"op":"execute","sql":"BEGIN"}
+{"id":7,"op":"execute","sql":"UPDATE docs SET embedding = '[5,0]' WHERE id = 1"}
+{"id":8,"op":"execute","sql":"ROLLBACK"}
+{"id":"top-k","op":"execute","search_mode":"exact","sql":"SELECT id, L2_DISTANCE(embedding, '[0,0]') AS distance FROM docs WHERE category = 'notes' ORDER BY distance LIMIT 2"}
+{"id":"shutdown","op":"shutdown"}

@@ -1,0 +1,2 @@
+{"id":"top-k","op":"execute","search_mode":"exact","sql":"SELECT id, L2_DISTANCE(embedding, '[0,0]') AS distance FROM docs WHERE category = 'notes' ORDER BY distance LIMIT 2"}
+{"id":"shutdown","op":"shutdown"}
