@@ -1,6 +1,6 @@
 # MiniVectorDB
 
-一个用 C++20 编写的轻量向量数据库，起源于 OceanBase 数据库大赛的 MiniVectorDB 项目。它在单机、单进程下运行，支持基础 SQL、精确 L2 TopK、事务和崩溃恢复。核心实现只使用 C++ 标准库、Linux 系统调用和按 CPU 能力启用的 SIMD 指令。
+MiniVectorDB 是一个用 C++20 编写的轻量向量数据库。它在单机、单进程下运行，支持基础 SQL、精确 L2 TopK、事务和崩溃恢复。核心实现只使用 C++ 标准库、Linux 系统调用和按 CPU 能力启用的 SIMD 指令。
 
 数据库通过标准输入和标准输出交换 JSON Lines。每行是一个请求或响应，进程就绪后主动发出 `{"type":"ready"}`。容器使用 `/data` 保存数据，诊断写入标准错误。
 
